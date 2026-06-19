@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yash Interior | Interior Designer in Pune</title>
+<meta name="description" content="Award-winning interior design studio in Pune. Transforming homes in Sinhgad Road, Ambegaon & PCMC with visionary design. Book your free consultation today.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:#E8650A; --navy-mid:#FF7A1A; --gold:#FFC107; --gold-light:#FFD54F;
+  --white:#FFFFFF; --near-black:#1A1A1A; --light-gray:#FFF8F0; --border:#FFE0C0;
+  --font-serif:'Playfair Display',serif; --font-sans:'Montserrat',sans-serif;
+  --ease-out:cubic-bezier(0.16,1,0.3,1); --ease-spring:cubic-bezier(0.34,1.56,0.64,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:var(--font-sans);color:var(--near-black);background:var(--white);overflow-x:hidden;line-height:1.6}
+img{display:block;max-width:100%} a{text-decoration:none;color:inherit}
+
+/* ─── INTRO OVERLAY ─── */
+#intro-overlay {
+  position:fixed;inset:0;z-index:99999;
+  background:#1A0A00;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+#intro-overlay::before {
+  content:'';position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,149,0,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,149,0,0.05) 1px,transparent 1px);
+  background-size:60px 60px;
+  animation:gridPan 20s linear infinite;
+}
+@keyframes gridPan{0%{background-position:0 0}100%{background-position:60px 60px}}
+#intro-overlay::after {
+  content:'';position:absolute;width:800px;height:800px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,193,7,0.09) 0%,transparent 65%);
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  animation:glowPulse 4s ease-in-out infinite;
+}
+@keyframes glowPulse{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.8}50%{transform:translate(-50%,-50%) scale(1.2);opacity:1}}
+.intro-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 24px}
+.intro-logo-wrap{opacity:0;transform:scale(0.6) rotate(-10deg);animation:logoPop .9s cubic-bezier(0.34,1.56,0.64,1) .3s forwards;margin-bottom:36px}
+@keyframes logoPop{to{opacity:1;transform:scale(1) rotate(0deg)}}
+.intro-logo-mark{width:72px;height:72px;background:#E8650A;border:2px solid rgba(255,193,7,0.4);border-radius:8px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;position:relative}
+.intro-logo-mark::after{content:'Y';font-family:'Playfair Display',serif;font-size:38px;font-weight:900;color:#FFC107}
+.intro-brand-name{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:rgba(255,255,255,.95);letter-spacing:2px}
+.intro-brand-sub{font-family:'Montserrat',sans-serif;font-size:10px;font-weight:600;color:rgba(255,193,7,.8);letter-spacing:5px;text-transform:uppercase;margin-top:4px}
+.intro-divider{width:0;height:1px;background:linear-gradient(90deg,transparent,#FFC107,transparent);margin:0 auto 32px;animation:lineExpand .8s var(--ease-out) 1.1s forwards}
+@keyframes lineExpand{to{width:240px}}
+.intro-headline{font-family:'Playfair Display',serif;font-size:clamp(34px,6vw,72px);font-weight:900;line-height:1.12;margin-bottom:24px}
+.intro-headline .line{display:block;overflow:hidden}
+.intro-headline .word{display:inline-block;opacity:0;transform:translateY(105%);animation:wordRise .7s cubic-bezier(0.16,1,0.3,1) forwards}
+.intro-headline .word.gold{color:#FFC107}
+.intro-headline .word.white{color:#ffffff}
+.intro-headline .word.italic{font-style:italic;color:rgba(255,255,255,.85)}
+.intro-headline .w1{animation-delay:1.2s}.intro-headline .w2{animation-delay:1.38s}.intro-headline .w3{animation-delay:1.52s}.intro-headline .w4{animation-delay:1.66s}.intro-headline .w5{animation-delay:1.8s}
+@keyframes wordRise{to{opacity:1;transform:none}}
+.intro-tagline{font-family:'Montserrat',sans-serif;font-size:clamp(11px,1.4vw,14px);font-weight:400;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.45);opacity:0;transform:translateY(14px);animation:fadeUp .8s var(--ease-out) 2.4s forwards;margin-bottom:52px}
+.intro-enter-btn{opacity:0;transform:translateY(18px);animation:fadeUp .8s var(--ease-out) 2.8s forwards;display:flex;flex-direction:column;align-items:center;gap:12px;cursor:pointer;background:none;border:none;padding:0}
+.intro-enter-pill{display:inline-flex;align-items:center;gap:12px;background:#FFC107;color:#003366;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:16px 36px;border-radius:4px;transition:transform .35s cubic-bezier(0.34,1.56,0.64,1),box-shadow .3s;cursor:pointer}
+.intro-enter-pill:hover{transform:scale(1.06) translateY(-3px);box-shadow:0 16px 44px rgba(255,193,7,0.32)}
+.intro-skip-text{font-family:'Montserrat',sans-serif;font-size:11px;color:rgba(255,255,255,.28);letter-spacing:1px}
+.intro-corner{position:absolute;width:48px;height:48px;opacity:0;animation:cornerIn .6s var(--ease-out) .8s forwards}
+.intro-corner.tl{top:32px;left:32px;border-top:1px solid rgba(255,193,7,.35);border-left:1px solid rgba(255,193,7,.35)}
+.intro-corner.tr{top:32px;right:32px;border-top:1px solid rgba(255,193,7,.35);border-right:1px solid rgba(255,193,7,.35)}
+.intro-corner.bl{bottom:32px;left:32px;border-bottom:1px solid rgba(255,193,7,.35);border-left:1px solid rgba(255,193,7,.35)}
+.intro-corner.br{bottom:32px;right:32px;border-bottom:1px solid rgba(255,193,7,.35);border-right:1px solid rgba(255,193,7,.35)}
+@keyframes cornerIn{to{opacity:1}}
+.intro-particle{position:absolute;border-radius:50%;background:#FFC107;animation:particleDrift linear infinite;opacity:0;pointer-events:none}
+@keyframes particleDrift{0%{opacity:0;transform:translateY(0) scale(0)}10%{opacity:.55;transform:translateY(-20px) scale(1)}90%{opacity:.15}100%{opacity:0;transform:translateY(-220px) scale(.4)}}
+.intro-progress-bar{position:absolute;bottom:0;left:0;height:2px;background:linear-gradient(90deg,#FFC107,#FFD54F);width:0%;animation:autoProgress 5s linear .5s forwards}
+@keyframes autoProgress{to{width:100%}}
+#intro-overlay.exiting{animation:overlayExit 1s cubic-bezier(0.7,0,0.3,1) forwards}
+@keyframes overlayExit{0%{clip-path:inset(0 0 0 0);opacity:1}100%{clip-path:inset(0 0 100% 0);opacity:0}}
+
+/* PROGRESS */
+#progress-bar{position:fixed;top:0;left:0;width:0%;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-light));z-index:9999;transition:width 0.08s linear;box-shadow:0 0 8px rgba(255,193,7,0.6)}
+
+/* CURSOR */
+#cursor-dot{position:fixed;width:8px;height:8px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s,height .3s,background .3s;mix-blend-mode:multiply}
+#cursor-ring{position:fixed;width:36px;height:36px;border:1.5px solid rgba(232,101,10,0.3);border-radius:50%;pointer-events:none;z-index:9997;transform:translate(-50%,-50%);transition:width .3s,height .3s,border-color .3s}
+
+/* NAV */
+nav{position:fixed;top:3px;left:0;right:0;z-index:1000;padding:0 5%;height:76px;display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,0.82);backdrop-filter:blur(24px) saturate(200%);-webkit-backdrop-filter:blur(24px) saturate(200%);border-bottom:1px solid rgba(0,51,102,0.07);transition:background .4s,box-shadow .4s}
+nav.scrolled{background:rgba(255,255,255,0.97);box-shadow:0 2px 40px rgba(232,101,10,0.09)}
+.nav-logo{display:flex;align-items:center;gap:10px}
+.logo-mark{width:40px;height:40px;background:var(--navy);display:flex;align-items:center;justify-content:center;border-radius:4px;overflow:hidden;transition:transform .3s var(--ease-spring)}
+.logo-mark:hover{transform:rotate(-5deg) scale(1.08)}
+.logo-mark::after{content:'Y';font-family:var(--font-serif);font-size:22px;font-weight:900;color:var(--gold)}
+.logo-text{font-family:var(--font-serif);font-size:19px;font-weight:700;color:var(--navy)}
+.logo-sub{font-family:var(--font-sans);font-size:9px;font-weight:600;color:var(--navy);letter-spacing:3px;text-transform:uppercase;opacity:.55;display:block;margin-top:-3px}
+.nav-links{display:flex;gap:36px;align-items:center}
+.nav-links a{font-family:var(--font-sans);font-size:12px;font-weight:600;color:var(--navy);letter-spacing:1.5px;text-transform:uppercase;position:relative;padding-bottom:3px;transition:color .3s}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1.5px;background:var(--gold);transition:width .35s var(--ease-out)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{background:var(--navy);color:var(--white)!important;padding:11px 22px!important;border-radius:4px;letter-spacing:1px!important;transition:background .3s,transform .2s,box-shadow .3s!important;box-shadow:0 4px 20px rgba(232,101,10,0.2)}
+.nav-cta:hover{background:var(--navy-mid)!important;transform:translateY(-2px)!important;box-shadow:0 8px 28px rgba(232,101,10,0.3)!important}
+.nav-cta::after{display:none!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:24px;height:2px;background:var(--navy);transition:.3s;border-radius:2px}
+.hamburger.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none;position:fixed;top:79px;left:0;right:0;bottom:0;background:rgba(50,15,0,0.98);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:36px;backdrop-filter:blur(16px)}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-family:var(--font-serif);font-size:30px;color:var(--white);letter-spacing:1px;opacity:0;transform:translateY(24px);animation:menuIn .4s var(--ease-out) forwards}
+.mobile-menu a:nth-child(1){animation-delay:.05s}.mobile-menu a:nth-child(2){animation-delay:.1s}.mobile-menu a:nth-child(3){animation-delay:.15s}.mobile-menu a:nth-child(4){animation-delay:.2s}.mobile-menu a:nth-child(5){animation-delay:.25s}
+@keyframes menuIn{to{opacity:1;transform:none}}
+
+/* HERO */
+#hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;padding-top:76px;overflow:hidden}
+.hero-left{display:flex;flex-direction:column;justify-content:center;padding:80px 5% 80px 8%;position:relative;z-index:2}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--navy);margin-bottom:28px;opacity:0;transform:translateY(20px);animation:fadeUp .8s var(--ease-out) .2s forwards}
+.hero-eyebrow::before{content:'';width:32px;height:2px;background:var(--gold)}
+.hero-headline{font-family:var(--font-serif);font-size:clamp(38px,4.5vw,64px);font-weight:900;line-height:1.1;color:var(--near-black);margin-bottom:24px;opacity:0;transform:translateY(30px);animation:fadeUp .9s var(--ease-out) .35s forwards}
+.hero-headline em{font-style:italic;color:var(--navy)}
+.accent-word{position:relative;display:inline-block}
+.accent-word::after{content:'';position:absolute;bottom:2px;left:0;right:0;height:8px;background:var(--gold);opacity:.3;z-index:-1;border-radius:2px}
+.hero-body{font-size:16px;line-height:1.85;color:#555;max-width:420px;margin-bottom:44px;opacity:0;transform:translateY(20px);animation:fadeUp .9s var(--ease-out) .5s forwards}
+.hero-actions{display:flex;gap:16px;align-items:center;flex-wrap:wrap;opacity:0;transform:translateY(20px);animation:fadeUp .9s var(--ease-out) .65s forwards}
+.btn-primary{background:var(--gold);color:var(--navy);font-family:var(--font-sans);font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:16px 32px;border-radius:4px;border:none;cursor:pointer;transition:transform .25s var(--ease-out),box-shadow .25s;display:inline-block;position:relative;overflow:hidden}
+.btn-primary::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.35),transparent);transition:left .5s}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(255,193,7,0.45)}
+.btn-primary:hover::before{left:100%}
+.btn-ghost{color:var(--navy);font-size:13px;font-weight:600;letter-spacing:1px;display:inline-flex;align-items:center;gap:8px;transition:gap .3s}
+.btn-ghost:hover{gap:14px}
+.hero-right{position:relative;overflow:hidden;opacity:0;animation:heroIn 1.2s var(--ease-out) .1s forwards}
+@keyframes heroIn{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:scale(1)}}
+.hero-img-placeholder{width:100%;height:100%;min-height:600px;background:linear-gradient(135deg,#fff3e6 0%,#ffd099 45%,#E8650A 100%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.hero-img-placeholder::before{content:'';position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(255,193,7,0.18),transparent 70%);top:-80px;right:-80px;animation:floatOrb 8s ease-in-out infinite}
+.hero-img-placeholder::after{content:'';position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,0.06),transparent 70%);bottom:-60px;left:-60px;animation:floatOrb 10s ease-in-out 2s infinite reverse}
+@keyframes floatOrb{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-30px) scale(1.05)}}
+.room-illustration{width:85%;max-width:500px;position:relative;z-index:1;filter:drop-shadow(0 40px 80px rgba(0,51,102,0.3))}
+.hero-badge{position:absolute;bottom:40px;left:-20px;background:var(--white);border-radius:8px;padding:16px 20px;box-shadow:0 20px 60px rgba(232,101,10,0.18);display:flex;align-items:center;gap:12px;opacity:0;animation:fadeUp .8s var(--ease-out) 1.1s forwards;z-index:3}
+.badge-icon{font-size:28px}
+.badge-text strong{display:block;font-size:18px;font-weight:800;color:var(--navy);font-family:var(--font-serif)}
+.badge-text span{font-size:11px;color:#777;font-weight:500;letter-spacing:.5px}
+@keyframes fadeUp{to{opacity:1;transform:none}}
+
+/* TRUST STRIP */
+.trust-strip{background:var(--light-gray);padding:26px 8%;display:flex;align-items:center;justify-content:center;gap:56px;flex-wrap:wrap;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.trust-item{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--navy);white-space:nowrap}
+.trust-item .star{color:var(--gold);font-size:15px}
+.trust-divider{width:1px;height:28px;background:var(--border)}
+
+/* STATS */
+.stats-section{background:var(--navy);padding:80px 8%;display:grid;grid-template-columns:repeat(3,1fr);position:relative;overflow:hidden}
+.stats-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,0.08),transparent 60%);pointer-events:none}
+.stat-item{text-align:center;padding:40px 20px;border-right:1px solid rgba(255,255,255,0.09);transition:background .4s}
+.stat-item:hover{background:rgba(255,255,255,0.03)}
+.stat-item:last-child{border-right:none}
+.stat-number{font-family:var(--font-serif);font-size:clamp(52px,6vw,84px);font-weight:900;color:var(--gold);line-height:1;margin-bottom:10px;display:block}
+.stat-label{font-size:12px;font-weight:600;color:rgba(255,255,255,0.65);letter-spacing:2.5px;text-transform:uppercase}
+
+/* SECTION HELPERS */
+.section{padding:120px 8%}
+.section-header{margin-bottom:64px}
+.section-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.section-eyebrow::after{content:'';width:40px;height:1.5px;background:var(--gold)}
+.section-title{font-family:var(--font-serif);font-size:clamp(30px,4vw,52px);font-weight:700;line-height:1.15;color:var(--near-black);max-width:600px}
+.section-title em{font-style:italic;color:var(--navy)}
+.section-subtitle{margin-top:16px;font-size:16px;color:#666;max-width:560px;line-height:1.8}
+
+/* ──────────────────────────────────────────
+   BENTO GRID FIX
+   6 cards, 3 columns × 2 rows.
+   grid-auto-rows:1fr makes both rows identical height so
+   cards 4-5-6 fill their row properly — no orphan gap.
+────────────────────────────────────────── */
+.bento-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:24px;align-items:stretch}
+.bento-card{border:1px solid var(--border);border-radius:6px;padding:40px 32px;position:relative;overflow:hidden;background:var(--white);transition:border-color .35s,transform .35s var(--ease-out),box-shadow .35s;display:flex;flex-direction:column}
+.bento-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease-out)}
+.bento-card:hover{border-color:var(--navy);transform:translateY(-6px);box-shadow:0 24px 60px rgba(232,101,10,0.11)}
+.bento-card:hover::before{transform:scaleX(1)}
+.bento-icon{width:56px;height:56px;background:rgba(255,193,7,0.12);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:24px;transition:background .3s,transform .35s var(--ease-spring)}
+.bento-card:hover .bento-icon{background:var(--gold);transform:scale(1.12) rotate(-3deg)}
+.bento-card h3{font-family:var(--font-serif);font-size:21px;font-weight:700;color:var(--navy);margin-bottom:12px}
+.bento-card p{font-size:14px;color:#666;line-height:1.8;flex:1}
+.bento-number{position:absolute;top:18px;right:22px;font-family:var(--font-serif);font-size:48px;font-weight:900;color:rgba(0,51,102,0.05);line-height:1;transition:color .3s,transform .4s}
+.bento-card:hover .bento-number{color:rgba(0,51,102,0.09);transform:scale(1.05) translateY(-3px)}
+
+/* PORTFOLIO */
+#portfolio{padding:120px 0;background:var(--light-gray)}
+.portfolio-scroll-wrapper{overflow-x:auto;padding:0 8% 32px;scrollbar-width:thin;scrollbar-color:var(--navy) var(--border);cursor:grab}
+.portfolio-scroll-wrapper:active{cursor:grabbing}
+.portfolio-scroll-wrapper::-webkit-scrollbar{height:4px}
+.portfolio-scroll-wrapper::-webkit-scrollbar-track{background:var(--border)}
+.portfolio-scroll-wrapper::-webkit-scrollbar-thumb{background:var(--navy);border-radius:2px}
+.portfolio-track{display:flex;gap:24px;width:max-content;padding-bottom:8px}
+.portfolio-card{width:380px;flex-shrink:0;border-radius:6px;overflow:hidden;position:relative;cursor:pointer;transition:transform .4s var(--ease-out),box-shadow .4s}
+.portfolio-card:hover{transform:translateY(-8px);box-shadow:0 32px 80px rgba(232,101,10,0.18)}
+.portfolio-img{height:480px;position:relative;overflow:hidden}
+.portfolio-img-inner{width:100%;height:100%;transition:transform .7s var(--ease-out)}
+.portfolio-card:hover .portfolio-img-inner{transform:scale(1.06)}
+.portfolio-overlay{position:absolute;inset:0;background:var(--navy);opacity:0;transition:opacity .4s;display:flex;flex-direction:column;justify-content:flex-end;padding:32px}
+.portfolio-card:hover .portfolio-overlay{opacity:.91}
+.portfolio-overlay h3{font-family:var(--font-serif);font-size:24px;color:var(--white);margin-bottom:6px;transform:translateY(22px);transition:transform .4s var(--ease-out)}
+.portfolio-overlay p{font-size:13px;color:rgba(255,255,255,.7);letter-spacing:1px;transform:translateY(22px);transition:transform .4s var(--ease-out) .06s}
+.portfolio-card:hover .portfolio-overlay h3,.portfolio-card:hover .portfolio-overlay p{transform:none}
+.portfolio-tag{position:absolute;top:20px;left:20px;padding:6px 14px;border-radius:2px;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;z-index:2}
+.tag-residential{background:var(--navy);color:var(--white)}
+.tag-commercial{background:var(--gold);color:var(--navy)}
+.ph-room{width:100%;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ph-room svg{width:100%;height:100%}
+
+/* PROCESS */
+.process-section{padding:120px 8%;background:var(--white)}
+.process-layout{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.process-timeline{position:relative;padding-left:44px}
+.process-line{position:absolute;left:9px;top:24px;bottom:24px;width:2px;background:linear-gradient(to bottom,var(--navy),rgba(232,101,10,0.08))}
+.process-step{position:relative;margin-bottom:48px}
+.process-dot{position:absolute;left:-44px;top:4px;width:20px;height:20px;border-radius:50%;background:var(--gold);border:3px solid var(--white);box-shadow:0 0 0 2px var(--navy);z-index:1;transition:transform .3s var(--ease-spring),box-shadow .3s}
+.process-step:hover .process-dot{transform:scale(1.35);box-shadow:0 0 0 3px var(--navy),0 0 22px rgba(255,193,7,.5)}
+.process-step-num{font-size:11px;font-weight:700;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
+.process-step h3{font-family:var(--font-serif);font-size:21px;font-weight:700;color:var(--navy);margin-bottom:10px}
+.process-step p{font-size:14px;color:#666;line-height:1.8}
+.process-visual{position:sticky;top:100px;background:var(--navy);border-radius:8px;padding:48px 40px;color:var(--white);overflow:hidden}
+.process-visual::before{content:'';position:absolute;top:-60px;right:-60px;width:240px;height:240px;border-radius:50%;background:rgba(255,193,7,.09);animation:floatOrb 7s ease-in-out infinite}
+.process-visual::after{content:'';position:absolute;bottom:-80px;left:-40px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.04);animation:floatOrb 9s ease-in-out 1.5s infinite reverse}
+.process-visual h3{font-family:var(--font-serif);font-size:28px;margin-bottom:16px;position:relative;z-index:1}
+.process-visual p{font-size:14px;opacity:.8;line-height:1.8;margin-bottom:28px;position:relative;z-index:1}
+.pv-feature{display:flex;align-items:center;gap:12px;margin-bottom:16px;font-size:14px;position:relative;z-index:1}
+.pv-feature::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--gold);flex-shrink:0}
+
+/* ──────────────────────────────────────────
+   TESTIMONIALS — ALL NAVY
+────────────────────────────────────────── */
+.testimonials-section{padding:120px 8%;background:#FFF8F0;position:relative;overflow:hidden}
+.testimonials-section::before{content:'"';font-family:var(--font-serif);font-size:400px;color:var(--navy);opacity:.04;position:absolute;top:-80px;left:4%;line-height:1;pointer-events:none}
+.testimonials-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:48px}
+.testimonial-card{background:var(--navy);border-radius:6px;padding:40px;position:relative;overflow:hidden;transition:transform .35s var(--ease-out),box-shadow .35s}
+/* top gloss line */
+.testimonial-card::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.13),transparent)}
+/* ambient glow */
+.testimonial-card::before{content:'';position:absolute;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,193,7,.1),transparent 70%);top:-60px;right:-60px;pointer-events:none;transition:opacity .4s}
+.testimonial-card:hover{transform:translateY(-8px);box-shadow:0 28px 70px rgba(0,20,60,.28)}
+.quote-mark{font-family:var(--font-serif);font-size:60px;line-height:.8;color:var(--gold);margin-bottom:18px;display:block;opacity:.9}
+.testimonial-text{font-family:var(--font-serif);font-size:17px;line-height:1.75;margin-bottom:28px;font-style:italic;color:rgba(255,255,255,.92)}
+.testimonial-author{display:flex;align-items:center;gap:14px}
+.author-avatar{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-serif);font-size:18px;font-weight:700;background:var(--gold);color:var(--navy);flex-shrink:0}
+.author-info strong{display:block;font-size:14px;font-weight:700;color:var(--white)}
+.author-info span{font-size:12px;color:rgba(255,255,255,.5);letter-spacing:.5px}
+.stars{color:var(--gold);font-size:13px;margin-bottom:16px;letter-spacing:2px}
+
+/* CTA BANNER */
+.cta-banner{background:var(--navy);padding:100px 8%;display:grid;grid-template-columns:1fr auto;align-items:center;gap:40px;position:relative;overflow:hidden}
+.cta-banner::before{content:'';position:absolute;top:-120px;right:15%;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(255,193,7,.12),transparent 65%);pointer-events:none;animation:floatOrb 10s ease-in-out infinite}
+.cta-eyebrow{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.cta-title{font-family:var(--font-serif);font-size:clamp(28px,3.5vw,48px);font-weight:700;color:var(--white);line-height:1.2;margin-bottom:16px}
+.cta-subtitle{font-size:16px;color:rgba(255,255,255,.7);max-width:520px;line-height:1.7}
+.cta-actions{display:flex;flex-direction:column;gap:12px;align-items:flex-end}
+.btn-gold{background:var(--gold);color:var(--navy);font-family:var(--font-sans);font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:18px 36px;border-radius:4px;white-space:nowrap;transition:transform .25s var(--ease-out),box-shadow .25s;display:inline-block;position:relative;overflow:hidden}
+.btn-gold::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);transition:left .5s}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(255,193,7,.4)}
+.btn-gold:hover::before{left:100%}
+.cta-note{font-size:12px;color:rgba(255,255,255,.45);text-align:center}
+
+/* CONTACT */
+.contact-section{padding:120px 8%}
+.contact-layout{display:grid;grid-template-columns:1fr 1fr;gap:80px}
+.contact-detail{display:flex;align-items:flex-start;gap:14px;margin-bottom:24px}
+.contact-icon{width:44px;height:44px;background:rgba(255,193,7,.12);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;transition:background .3s,transform .3s}
+.contact-detail:hover .contact-icon{background:var(--gold);transform:scale(1.1)}
+.contact-detail-text strong{display:block;font-size:12px;font-weight:700;color:var(--navy);letter-spacing:.5px;margin-bottom:2px;text-transform:uppercase}
+.contact-detail-text span{font-size:14px;color:#666}
+.contact-form{display:flex;flex-direction:column;gap:28px}
+.form-group{position:relative}
+.form-group label{display:block;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--navy);margin-bottom:10px}
+.form-group input,.form-group select,.form-group textarea{width:100%;border:none;border-bottom:1.5px solid #ddd;padding:12px 0;font-family:var(--font-sans);font-size:15px;color:var(--near-black);background:transparent;outline:none;transition:border-color .3s;-webkit-appearance:none;appearance:none}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--navy)}
+.form-group textarea{resize:vertical;min-height:100px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.submit-btn{background:var(--navy);color:var(--white);font-family:var(--font-sans);font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:18px 40px;border:none;border-radius:4px;cursor:pointer;transition:background .3s,transform .25s,box-shadow .3s;align-self:flex-start;position:relative;overflow:hidden}
+.submit-btn:hover{background:var(--navy-mid);transform:translateY(-2px);box-shadow:0 10px 30px rgba(232,101,10,.25)}
+
+/* FOOTER */
+footer{background:#1A0800;color:rgba(255,255,255,.65);padding:80px 8% 0}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;padding-bottom:60px;border-bottom:1px solid rgba(255,255,255,.07)}
+.footer-brand p{font-size:14px;line-height:1.8;margin:20px 0 28px;max-width:280px}
+.footer-social{display:flex;gap:12px}
+.social-link{width:40px;height:40px;border:1px solid rgba(255,255,255,.14);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;letter-spacing:.5px;transition:border-color .3s,background .3s,transform .3s}
+.social-link:hover{border-color:var(--gold);background:rgba(255,193,7,.1);transform:translateY(-3px)}
+.footer-col h4{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--white);margin-bottom:24px}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:12px}
+.footer-col ul li a{font-size:14px;color:rgba(255,255,255,.55);transition:color .3s}
+.footer-col ul li a:hover{color:var(--gold)}
+.footer-seo{padding:28px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.footer-seo h3{font-size:13px;color:rgba(255,255,255,.35);margin-bottom:8px}
+.footer-seo p{font-size:12px;color:rgba(255,255,255,.25);line-height:1.7}
+.footer-bottom{padding:24px 0;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.28);flex-wrap:wrap;gap:12px}
+.footer-logo-mark{display:inline-flex;align-items:center;gap:8px}
+.footer-logo-mark .lm{width:28px;height:28px;background:var(--navy);border-radius:3px;display:flex;align-items:center;justify-content:center;font-family:var(--font-serif);font-size:14px;font-weight:900;color:var(--gold)}
+
+/* FAB */
+.fab-whatsapp{position:fixed;bottom:32px;right:32px;width:60px;height:60px;background:var(--navy);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 32px rgba(232,101,10,.35);cursor:pointer;z-index:1000;transition:transform .35s var(--ease-spring),box-shadow .3s;text-decoration:none}
+.fab-whatsapp:hover{transform:scale(1.12) translateY(-4px);box-shadow:0 18px 50px rgba(232,101,10,.45)}
+.fab-whatsapp svg{width:28px;height:28px;fill:var(--white);position:relative;z-index:1}
+.fab-pulse{position:absolute;inset:0;border-radius:50%;background:var(--navy);animation:pulse 2.5s ease-out infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.8);opacity:0}}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .85s var(--ease-out),transform .85s var(--ease-out)}
+.reveal.visible{opacity:1;transform:none}
+.reveal-left{opacity:0;transform:translateX(-40px);transition:opacity .85s var(--ease-out),transform .85s var(--ease-out)}
+.reveal-left.visible{opacity:1;transform:none}
+.reveal-right{opacity:0;transform:translateX(40px);transition:opacity .85s var(--ease-out),transform .85s var(--ease-out)}
+.reveal-right.visible{opacity:1;transform:none}
+.stagger>*{opacity:0;transform:translateY(28px);transition:opacity .6s var(--ease-out),transform .6s var(--ease-out)}
+.stagger.visible>*:nth-child(1){opacity:1;transform:none;transition-delay:0s}
+.stagger.visible>*:nth-child(2){opacity:1;transform:none;transition-delay:.1s}
+.stagger.visible>*:nth-child(3){opacity:1;transform:none;transition-delay:.2s}
+.stagger.visible>*:nth-child(4){opacity:1;transform:none;transition-delay:.3s}
+.stagger.visible>*:nth-child(5){opacity:1;transform:none;transition-delay:.4s}
+.stagger.visible>*:nth-child(6){opacity:1;transform:none;transition-delay:.5s}
+.t-stagger>*{opacity:0;transform:translateY(32px) scale(.97);transition:opacity .65s var(--ease-out),transform .65s var(--ease-out)}
+.t-stagger.visible>*:nth-child(1){opacity:1;transform:none;transition-delay:0s}
+.t-stagger.visible>*:nth-child(2){opacity:1;transform:none;transition-delay:.12s}
+.t-stagger.visible>*:nth-child(3){opacity:1;transform:none;transition-delay:.24s}
+.t-stagger.visible>*:nth-child(4){opacity:1;transform:none;transition-delay:.36s}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  #hero{grid-template-columns:1fr}
+  .hero-left{padding:80px 6% 40px}
+  .hero-right{min-height:440px}
+  .hero-badge{left:20px}
+  .bento-grid{grid-template-columns:1fr 1fr}
+  .process-layout{grid-template-columns:1fr}
+  .process-visual{position:relative;top:auto}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .stats-section{padding:60px 5%}
+}
+@media(max-width:768px){
+  nav{padding:0 5%}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  #hero{grid-template-columns:1fr}
+  .hero-left{padding:60px 5% 32px}
+  .hero-right{min-height:320px}
+  .hero-badge{display:none}
+  .bento-grid{grid-template-columns:1fr}
+  .trust-strip{gap:24px}
+  .trust-divider{display:none}
+  .stats-section{grid-template-columns:1fr}
+  .stat-item{border-right:none;border-bottom:1px solid rgba(255,255,255,.09);padding:32px}
+  .testimonials-grid{grid-template-columns:1fr}
+  .contact-layout{grid-template-columns:1fr;gap:48px}
+  .form-row{grid-template-columns:1fr}
+  .cta-banner{grid-template-columns:1fr}
+  .cta-actions{align-items:flex-start}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:32px}
+  .portfolio-card{width:90vw}
+  .portfolio-scroll-wrapper{padding:0 5% 24px}
+  .section{padding:80px 5%}
+  .fab-whatsapp{bottom:24px;right:20px}
+  #cursor-dot,#cursor-ring{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ INTRO OVERLAY ═══ -->
+<div id="intro-overlay" onclick="dismissIntro()">
+  <!-- Corner brackets -->
+  <div class="intro-corner tl"></div>
+  <div class="intro-corner tr"></div>
+  <div class="intro-corner bl"></div>
+  <div class="intro-corner br"></div>
+
+  <!-- Auto-exit progress line -->
+  <div class="intro-progress-bar"></div>
+
+  <!-- Particles (injected by JS) -->
+
+  <!-- Main content -->
+  <div class="intro-inner">
+    <!-- Logo -->
+    <div class="intro-logo-wrap">
+      <div class="intro-logo-mark"></div>
+      <div class="intro-brand-name">Yash Interior</div>
+      <div class="intro-brand-sub">यश इंटीरियर · Pune</div>
+    </div>
+
+    <!-- Gold divider -->
+    <div class="intro-divider"></div>
+
+    <!-- Headline with word-by-word animation -->
+    <h2 class="intro-headline">
+      <span class="line">
+        <span class="word white w1">Crafting&nbsp;</span><span class="word gold w2">Dreams</span>
+      </span>
+      <span class="line">
+        <span class="word italic white w3">Into&nbsp;</span><span class="word gold w4">Reality.</span>
+      </span>
+    </h2>
+
+    <!-- Tagline -->
+    <p class="intro-tagline">Quality Interiors &nbsp;·&nbsp; Sinhgad Road, Pune &nbsp;·&nbsp; Nanded Fata</p>
+
+    <!-- CTA -->
+    <button class="intro-enter-btn" onclick="dismissIntro()">
+      <div class="intro-enter-pill">
+        Enter Studio
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0"><path d="M3 8h10M9 4l4 4-4 4" stroke="#E8650A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <span class="intro-skip-text">Click anywhere to enter</span>
+    </button>
+  </div>
+</div>
+
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+<div id="progress-bar"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">
+    <div class="logo-mark"></div>
+    <div><span class="logo-text">Yash Interior</span><span class="logo-sub">यश इंटीरियर</span></div>
+  </a>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#process">Process</a>
+    <a href="#testimonials">Reviews</a>
+    <a href="#contact" class="nav-cta">Get a Free Quote</a>
+  </div>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" onclick="closeMenu()">Services</a>
+  <a href="#portfolio" onclick="closeMenu()">Portfolio</a>
+  <a href="#process" onclick="closeMenu()">Process</a>
+  <a href="#testimonials" onclick="closeMenu()">Reviews</a>
+  <a href="#contact" onclick="closeMenu()">Get a Free Quote</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Quality Interiors in Pune</div>
+    <h1 class="hero-headline">Beautiful Spaces<br><span class="accent-word">Crafted</span> with<br><em>Passion.</em></h1>
+    <p class="hero-body">At Yash Interior, we bring your dream home to life. From concept to completion, we deliver quality work with personal service — right here on Sinhgad Road, Pune.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Get a Free Quote</a>
+      <a href="#portfolio" class="btn-ghost">View Portfolio <span>→</span></a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-placeholder">
+      <svg class="room-illustration" viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f5f0eb" stop-opacity=".6"/><stop offset="100%" stop-color="#e8ddd0" stop-opacity=".5"/></linearGradient>
+          <linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d4c4b0"/><stop offset="100%" stop-color="#c0a888" stop-opacity=".7"/></linearGradient>
+          <filter id="sh"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="rgba(0,51,102,0.2)"/></filter>
+        </defs>
+        <rect x="0" y="50" width="500" height="230" fill="url(#wg)"/>
+        <rect x="0" y="278" width="500" height="122" fill="url(#fg)"/>
+        <rect x="270" y="70" width="200" height="190" fill="#b8d4f0" rx="2"/>
+        <rect x="270" y="70" width="200" height="190" fill="none" stroke="#E8650A" stroke-width="3" rx="2"/>
+        <line x1="370" y1="70" x2="370" y2="260" stroke="#E8650A" stroke-width="2.5"/>
+        <line x1="270" y1="165" x2="470" y2="165" stroke="#E8650A" stroke-width="2.5"/>
+        <polygon points="270,70 470,70 430,210 310,210" fill="rgba(255,193,7,0.07)"/>
+        <rect x="25" y="218" width="195" height="72" fill="#E8650A" rx="5" filter="url(#sh)"/>
+        <rect x="15" y="208" width="205" height="22" fill="#FF7A1A" rx="5"/>
+        <rect x="13" y="224" width="17" height="65" fill="#FF7A1A" rx="4"/>
+        <rect x="200" y="224" width="17" height="65" fill="#FF7A1A" rx="4"/>
+        <rect x="30" y="221" width="55" height="38" fill="#FFC107" rx="4" opacity=".92"/>
+        <rect x="96" y="221" width="55" height="38" fill="#f5f0eb" rx="4" opacity=".88"/>
+        <rect x="162" y="221" width="40" height="38" fill="#FFCC88" rx="4" opacity=".75"/>
+        <rect x="50" y="290" width="130" height="9" fill="#8a6030" rx="3" filter="url(#sh)"/>
+        <rect x="60" y="299" width="10" height="24" fill="#8a6030" rx="2"/>
+        <rect x="160" y="299" width="10" height="24" fill="#8a6030" rx="2"/>
+        <ellipse cx="120" cy="290" rx="10" ry="5" fill="#E8650A" opacity=".6"/>
+        <rect x="116" y="268" width="8" height="22" fill="#E8650A" opacity=".6" rx="1"/>
+        <circle cx="120" cy="262" r="12" fill="#FFC107" opacity=".85"/>
+        <circle cx="110" cy="258" r="8" fill="#FFD54F" opacity=".7"/>
+        <circle cx="130" cy="258" r="8" fill="#FFC107" opacity=".7"/>
+        <rect x="232" y="98" width="5" height="182" fill="#c8b098" rx="2"/>
+        <ellipse cx="234" cy="98" rx="32" ry="13" fill="#FFC107" opacity=".88"/>
+        <rect x="55" y="82" width="96" height="74" fill="white" stroke="#ddd" stroke-width="2" rx="3" filter="url(#sh)"/>
+        <rect x="63" y="90" width="80" height="58" fill="#FFF3E6" rx="2"/>
+        <circle cx="93" cy="115" r="16" fill="#FFC107" opacity=".45"/>
+        <rect x="88" y="108" width="30" height="2" fill="#E8650A" opacity=".5" rx="1"/>
+        <rect x="85" y="113" width="36" height="1.5" fill="#E8650A" opacity=".35" rx="1"/>
+        <circle cx="250" cy="30" r="14" fill="#FFC107" opacity=".82"/>
+        <ellipse cx="250" cy="30" rx="34" ry="10" fill="rgba(255,193,7,0.13)"/>
+        <circle cx="458" cy="92" r="4" fill="#FFC107" opacity=".65"/>
+        <circle cx="476" cy="122" r="2.5" fill="#FFC107" opacity=".45"/>
+        <circle cx="446" cy="138" r="3" fill="#FFC107" opacity=".5"/>
+        <text x="390" y="268" font-family="Georgia,serif" font-size="11" fill="#E8650A" opacity=".15" letter-spacing="3">Y·I</text>
+      </svg>
+    </div>
+    <div class="hero-badge">
+      <div class="badge-icon">⭐</div>
+      <div class="badge-text"><strong>3.5 / 5.0</strong><span>Google Rated · Quality Work</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip">
+  <div class="trust-item"><span class="star">★★★★</span> Rated on Google Reviews</div>
+  <div class="trust-divider"></div>
+  <div class="trust-item">🏆 Quality Work Guaranteed</div>
+  <div class="trust-divider"></div>
+  <div class="trust-item">🏠 Homes &amp; Offices Transformed</div>
+  <div class="trust-divider"></div>
+  <div class="trust-item">📍 Sinhgad Road, Nanded, Pune</div>
+</div>
+
+<!-- STATS -->
+<section class="stats-section reveal">
+  <div class="stat-item"><span class="stat-number" data-target="50">0+</span><span class="stat-label">Projects Completed</span></div>
+  <div class="stat-item"><span class="stat-number" data-target="5">0+</span><span class="stat-label">Years of Experience</span></div>
+  <div class="stat-item"><span class="stat-number" data-target="5">0</span><span class="stat-label">Star Service Rating</span></div>
+</section>
+
+<!-- SERVICES — FIXED 3×2 GRID -->
+<section id="services" class="section">
+  <div class="section-header reveal">
+    <div class="section-eyebrow">What We Do</div>
+    <h2 class="section-title">The <em>Art</em> of Beautiful Interiors</h2>
+    <p class="section-subtitle">Every project begins with your vision. We blend creativity with craftsmanship to deliver spaces you'll love for a lifetime.</p>
+  </div>
+  <div class="bento-grid stagger">
+    <div class="bento-card"><span class="bento-number">01</span><div class="bento-icon">🎨</div><h3>Visionary Planning</h3><p>We begin by deeply understanding your lifestyle, taste, and aspirations. Every masterpiece starts with a vision that is uniquely yours — translated into a living blueprint.</p></div>
+    <div class="bento-card"><span class="bento-number">02</span><div class="bento-icon">⚙️</div><h3>Meticulous Execution</h3><p>From the finest hardware to the last coat of paint, our execution is flawless. We oversee every vendor, timeline, and detail — so you never have to stress.</p></div>
+    <div class="bento-card"><span class="bento-number">03</span><div class="bento-icon">✨</div><h3>Personal Style</h3><p>No two homes are the same. Our designs speak your personality — whether contemporary luxe, warm minimal, or eclectic modern — crafted to feel like you, forever.</p></div>
+    <div class="bento-card"><span class="bento-number">04</span><div class="bento-icon">🏢</div><h3>Commercial Interiors</h3><p>Boutique offices, studios, and showrooms that command attention. We design commercial spaces that drive business while reflecting brand excellence.</p></div>
+    <div class="bento-card"><span class="bento-number">05</span><div class="bento-icon">📐</div><h3>3D Design &amp; Renders</h3><p>See your home before a single nail is hammered. Photorealistic 3D renders give you complete clarity and confidence before execution begins.</p></div>
+    <div class="bento-card"><span class="bento-number">06</span><div class="bento-icon">🗝️</div><h3>Turnkey Handover</h3><p>Move into a home that's 100% ready. We handle every vendor, purchase, and installation — delivering the keys to your dream space without the drama.</p></div>
+  </div>
+</section>
+
+<!-- PORTFOLIO — SVG ROOM ILLUSTRATIONS -->
+<section id="portfolio" style="padding:120px 0;background:var(--light-gray)">
+  <div class="section-header reveal" style="padding:0 8%;margin-bottom:48px">
+    <div class="section-eyebrow">Our Work</div>
+    <h2 class="section-title">Our <em>Work</em> Speaks for Itself</h2>
+    <p class="section-subtitle">From residential interiors to commercial spaces — see how we've transformed spaces across Pune.</p>
+  </div>
+  <div class="portfolio-scroll-wrapper" id="portfolioScroll">
+    <div class="portfolio-track">
+
+      <!-- Card 1 — Living Room -->
+      <div class="portfolio-card">
+        <div class="portfolio-img">
+          <div class="portfolio-img-inner ph-room">
+            <svg viewBox="0 0 380 480" xmlns="http://www.w3.org/2000/svg">
+              <defs><linearGradient id="c1a" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#dce4ed"/><stop offset="100%" stop-color="#5a7a9a"/></linearGradient></defs>
+              <rect width="380" height="480" fill="url(#c1a)"/>
+              <rect y="345" width="380" height="135" fill="#8B4000" opacity=".7"/>
+              <rect x="220" y="45" width="145" height="195" fill="rgba(255,255,255,.22)" rx="3"/>
+              <rect x="220" y="45" width="145" height="195" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="3" rx="3"/>
+              <line x1="292" y1="45" x2="292" y2="240" stroke="rgba(255,255,255,.35)" stroke-width="2"/>
+              <line x1="220" y1="143" x2="365" y2="143" stroke="rgba(255,255,255,.35)" stroke-width="2"/>
+              <polygon points="220,45 365,45 330,200 255,200" fill="rgba(255,193,7,.08)"/>
+              <rect x="18" y="290" width="210" height="72" fill="#C05000" rx="5"/>
+              <rect x="8" y="280" width="220" height="22" fill="#D46010" rx="5"/>
+              <rect x="6" y="298" width="18" height="62" fill="#D46010" rx="4"/>
+              <rect x="214" y="298" width="18" height="62" fill="#D46010" rx="4"/>
+              <rect x="23" y="293" width="58" height="38" fill="#FFC107" rx="4" opacity=".9"/>
+              <rect x="92" y="293" width="58" height="38" fill="rgba(255,255,255,.82)" rx="4"/>
+              <rect x="162" y="293" width="50" height="38" fill="#FFB347" rx="4" opacity=".78"/>
+              <rect x="58" y="365" width="140" height="9" fill="#5a3810" rx="2"/>
+              <rect x="68" y="374" width="10" height="28" fill="#5a3810"/>
+              <rect x="178" y="374" width="10" height="28" fill="#5a3810"/>
+              <rect x="310" y="278" width="30" height="42" fill="#7a5020" rx="3"/>
+              <ellipse cx="325" cy="272" rx="30" ry="26" fill="#2a5a2a" opacity=".85"/>
+              <ellipse cx="312" cy="260" rx="20" ry="16" fill="#357a35" opacity=".8"/>
+              <ellipse cx="338" cy="263" rx="18" ry="14" fill="#2a5a2a" opacity=".75"/>
+              <rect x="30" y="50" width="95" height="75" fill="rgba(255,255,255,.88)" rx="3"/>
+              <rect x="38" y="58" width="79" height="59" fill="#FFD099" rx="2"/>
+              <circle cx="77" cy="82" r="18" fill="#FFC107" opacity=".55"/>
+              <ellipse cx="190" cy="25" rx="28" ry="10" fill="#FFC107" opacity=".82"/>
+              <text x="308" y="474" font-family="Georgia" font-size="11" fill="rgba(255,255,255,.18)" letter-spacing="2">Y·I</text>
+            </svg>
+          </div>
+          <div class="portfolio-overlay"><h3>Nanded Fata Residence</h3><p>Sinhgad Road, Pune · 3BHK Contemporary</p></div>
+          <span class="portfolio-tag tag-residential">Residential</span>
+        </div>
+      </div>
+
+      <!-- Card 2 — Office -->
+      <div class="portfolio-card">
+        <div class="portfolio-img">
+          <div class="portfolio-img-inner ph-room">
+            <svg viewBox="0 0 380 480" xmlns="http://www.w3.org/2000/svg">
+              <defs><linearGradient id="c2a" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f0e6d0"/><stop offset="100%" stop-color="#906830"/></linearGradient></defs>
+              <rect width="380" height="480" fill="url(#c2a)"/>
+              <rect y="345" width="380" height="135" fill="#7a5018" opacity=".6"/>
+              <rect x="0" y="42" width="78" height="215" fill="rgba(255,255,255,.18)" rx="2"/>
+              <line x1="39" y1="42" x2="39" y2="257" stroke="rgba(255,255,255,.28)" stroke-width="2"/>
+              <line x1="0" y1="148" x2="78" y2="148" stroke="rgba(255,255,255,.28)" stroke-width="2"/>
+              <rect x="270" y="95" width="100" height="7" fill="#7a5020" rx="2"/>
+              <rect x="270" y="165" width="100" height="7" fill="#7a5020" rx="2"/>
+              <rect x="270" y="235" width="100" height="7" fill="#7a5020" rx="2"/>
+              <rect x="276" y="102" width="16" height="63" fill="#E8650A" opacity=".7" rx="2"/>
+              <rect x="298" y="108" width="14" height="57" fill="#FFC107" opacity=".78" rx="2"/>
+              <rect x="318" y="104" width="16" height="61" fill="#7a5020" opacity=".6" rx="2"/>
+              <rect x="276" y="172" width="18" height="63" fill="#FFB347" opacity=".6" rx="2"/>
+              <rect x="300" y="175" width="14" height="57" fill="#E8650A" opacity=".55" rx="2"/>
+              <rect x="30" y="265" width="255" height="14" fill="#5a3810" rx="3"/>
+              <rect x="40" y="279" width="12" height="85" fill="#5a3810" rx="2"/>
+              <rect x="265" y="279" width="12" height="85" fill="#5a3810" rx="2"/>
+              <rect x="95" y="178" width="145" height="88" fill="#111" rx="4"/>
+              <rect x="103" y="186" width="129" height="72" fill="#E8650A" rx="2"/>
+              <rect x="115" y="195" width="95" height="50" fill="#E8650A" rx="1" opacity=".8"/>
+              <rect x="138" y="255" width="5" height="14" fill="#5a3810" stroke-width="3"/>
+              <rect x="120" y="268" width="44" height="6" fill="#5a3810" rx="2"/>
+              <rect x="102" y="254" width="118" height="13" fill="#ddd" rx="3" opacity=".8"/>
+              <rect x="34" y="242" width="22" height="28" fill="#7a5020" rx="2"/>
+              <ellipse cx="45" cy="236" rx="20" ry="16" fill="#2a5a2a" opacity=".88"/>
+              <text x="295" y="474" font-family="Georgia" font-size="11" fill="rgba(255,255,255,.18)" letter-spacing="2">Y·I</text>
+            </svg>
+          </div>
+          <div class="portfolio-overlay"><h3>Vadgaon Office Space</h3><p>Nanded, Pune · Modern Office</p></div>
+          <span class="portfolio-tag tag-commercial">Commercial</span>
+        </div>
+      </div>
+
+      <!-- Card 3 — Bedroom -->
+      <div class="portfolio-card">
+        <div class="portfolio-img">
+          <div class="portfolio-img-inner ph-room">
+            <svg viewBox="0 0 380 480" xmlns="http://www.w3.org/2000/svg">
+              <defs><linearGradient id="c3a" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d4e0d4"/><stop offset="100%" stop-color="#507050"/></linearGradient></defs>
+              <rect width="380" height="480" fill="url(#c3a)"/>
+              <rect y="350" width="380" height="130" fill="#3a5838" opacity=".7"/>
+              <rect x="40" y="245" width="260" height="138" fill="#E8650A" rx="5"/>
+              <rect x="36" y="165" width="268" height="88" fill="#004285" rx="5"/>
+              <rect x="54" y="178" width="88" height="54" fill="#f5f5ef" rx="5" opacity=".9"/>
+              <rect x="196" y="178" width="88" height="54" fill="#e8e8e0" rx="5" opacity=".85"/>
+              <rect x="40" y="260" width="260" height="115" fill="#4a6a48" rx="4" opacity=".85"/>
+              <rect x="40" y="260" width="260" height="28" fill="#FFC107" rx="4" opacity=".35"/>
+              <rect x="4" y="252" width="36" height="68" fill="#5a3810" rx="3"/>
+              <rect x="340" y="252" width="36" height="68" fill="#5a3810" rx="3"/>
+              <ellipse cx="22" cy="248" rx="13" ry="6" fill="#FFC107" opacity=".82"/>
+              <rect x="19" y="220" width="6" height="28" fill="#c8b098" rx="1"/>
+              <ellipse cx="358" cy="248" rx="13" ry="6" fill="#FFC107" opacity=".82"/>
+              <rect x="355" y="220" width="6" height="28" fill="#c8b098" rx="1"/>
+              <rect x="130" y="42" width="120" height="148" fill="rgba(255,255,255,.18)" rx="3"/>
+              <rect x="120" y="38" width="22" height="158" fill="#4a6848" rx="2" opacity=".7"/>
+              <rect x="238" y="38" width="22" height="158" fill="#4a6848" rx="2" opacity=".7"/>
+              <ellipse cx="170" cy="390" rx="118" ry="16" fill="rgba(255,255,255,.1)"/>
+              <text x="295" y="474" font-family="Georgia" font-size="11" fill="rgba(255,255,255,.18)" letter-spacing="2">Y·I</text>
+            </svg>
+          </div>
+          <div class="portfolio-overlay"><h3>Sinhgad Road Apartment</h3><p>Vadgaon Khurd, Pune · 2BHK Warm Minimal</p></div>
+          <span class="portfolio-tag tag-residential">Residential</span>
+        </div>
+      </div>
+
+      <!-- Card 4 — Café -->
+      <div class="portfolio-card">
+        <div class="portfolio-img">
+          <div class="portfolio-img-inner ph-room">
+            <svg viewBox="0 0 380 480" xmlns="http://www.w3.org/2000/svg">
+              <defs><linearGradient id="c4a" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e0d0e0"/><stop offset="100%" stop-color="#705070"/></linearGradient></defs>
+              <rect width="380" height="480" fill="url(#c4a)"/>
+              <rect y="345" width="380" height="135" fill="#3a1838" opacity=".7"/>
+              <ellipse cx="100" cy="52" rx="22" ry="9" fill="#FFC107" opacity=".78"/>
+              <line x1="100" y1="0" x2="100" y2="43" stroke="rgba(255,255,255,.3)" stroke-width="2"/>
+              <ellipse cx="280" cy="52" rx="22" ry="9" fill="#FFC107" opacity=".78"/>
+              <line x1="280" y1="0" x2="280" y2="43" stroke="rgba(255,255,255,.3)" stroke-width="2"/>
+              <rect x="18" y="205" width="344" height="155" fill="#2a0a28" rx="4"/>
+              <rect x="18" y="205" width="344" height="20" fill="#3e1a3c" rx="4"/>
+              <rect x="38" y="130" width="82" height="68" fill="#1a1a1a" rx="5"/>
+              <circle cx="79" cy="155" r="20" fill="#2a2a2a" stroke="#FFC107" stroke-width="2"/>
+              <circle cx="79" cy="155" r="12" fill="#3a3a3a"/>
+              <rect x="53" y="188" width="52" height="8" fill="#444" rx="2"/>
+              <ellipse cx="185" cy="204" rx="18" ry="7" fill="#fff" opacity=".9"/>
+              <rect x="167" y="204" width="36" height="24" fill="#fff" rx="3" opacity=".85"/>
+              <ellipse cx="240" cy="204" rx="16" ry="6" fill="#e8d0a8" opacity=".9"/>
+              <rect x="224" y="204" width="32" height="20" fill="#e8d0a8" rx="3" opacity=".85"/>
+              <ellipse cx="80" cy="348" rx="26" ry="9" fill="#7a4818" opacity=".9"/>
+              <rect x="76" y="348" width="8" height="55" fill="#7a4818" rx="2"/>
+              <ellipse cx="190" cy="348" rx="26" ry="9" fill="#7a4818" opacity=".9"/>
+              <rect x="186" y="348" width="8" height="55" fill="#7a4818" rx="2"/>
+              <ellipse cx="300" cy="348" rx="26" ry="9" fill="#7a4818" opacity=".9"/>
+              <rect x="296" y="348" width="8" height="55" fill="#7a4818" rx="2"/>
+              <rect x="258" y="48" width="102" height="128" fill="rgba(255,255,255,.1)" rx="4"/>
+              <circle cx="309" cy="108" r="34" fill="#FFC107" opacity=".22"/>
+              <text x="290" y="117" font-family="Georgia,serif" font-size="20" fill="rgba(255,255,255,.55)" font-weight="bold">YI</text>
+              <text x="295" y="474" font-family="Georgia" font-size="11" fill="rgba(255,255,255,.18)" letter-spacing="2">Y·I</text>
+            </svg>
+          </div>
+          <div class="portfolio-overlay"><h3>Local Café Makeover</h3><p>Nanded Area, Pune · F&amp;B Commercial</p></div>
+          <span class="portfolio-tag tag-commercial">Commercial</span>
+        </div>
+      </div>
+
+      <!-- Card 5 — Dining -->
+      <div class="portfolio-card">
+        <div class="portfolio-img">
+          <div class="portfolio-img-inner ph-room">
+            <svg viewBox="0 0 380 480" xmlns="http://www.w3.org/2000/svg">
+              <defs><linearGradient id="c5a" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e8ddd0"/><stop offset="100%" stop-color="#906850"/></linearGradient></defs>
+              <rect width="380" height="480" fill="url(#c5a)"/>
+              <rect y="345" width="380" height="135" fill="#6a4830" opacity=".6"/>
+              <ellipse cx="190" cy="295" rx="158" ry="58" fill="#5a3810" opacity=".9"/>
+              <ellipse cx="190" cy="283" rx="158" ry="52" fill="#6a4820" opacity=".9"/>
+              <rect x="184" y="335" width="14" height="55" fill="#5a3810" rx="2"/>
+              <rect x="58" y="260" width="52" height="68" fill="#E8650A" rx="4" opacity=".85"/>
+              <rect x="54" y="250" width="60" height="16" fill="#FF7A1A" rx="3" opacity=".85"/>
+              <rect x="258" y="260" width="52" height="68" fill="#E8650A" rx="4" opacity=".85"/>
+              <rect x="254" y="250" width="60" height="16" fill="#FF7A1A" rx="3" opacity=".85"/>
+              <ellipse cx="155" cy="285" rx="24" ry="18" fill="rgba(255,255,255,.88)"/>
+              <ellipse cx="225" cy="285" rx="24" ry="18" fill="rgba(255,255,255,.88)"/>
+              <ellipse cx="155" cy="267" rx="8" ry="4" fill="rgba(255,255,255,.6)"/>
+              <rect x="153" y="267" width="4" height="14" fill="rgba(255,255,255,.5)" rx="1"/>
+              <ellipse cx="225" cy="267" rx="8" ry="4" fill="rgba(255,255,255,.6)"/>
+              <rect x="223" y="267" width="4" height="14" fill="rgba(255,255,255,.5)" rx="1"/>
+              <ellipse cx="190" cy="55" rx="54" ry="15" fill="#c8a040" opacity=".85"/>
+              <circle cx="155" cy="70" r="6" fill="#FFC107" opacity=".9"/>
+              <circle cx="190" cy="72" r="6" fill="#FFC107" opacity=".9"/>
+              <circle cx="225" cy="70" r="6" fill="#FFC107" opacity=".9"/>
+              <rect x="250" y="50" width="118" height="165" fill="rgba(255,255,255,.15)" rx="3"/>
+              <line x1="309" y1="50" x2="309" y2="215" stroke="rgba(255,255,255,.25)" stroke-width="2"/>
+              <rect x="18" y="58" width="82" height="100" fill="rgba(255,255,255,.14)" rx="3"/>
+              <circle cx="59" cy="105" r="28" fill="#FFC107" opacity=".28"/>
+              <text x="295" y="474" font-family="Georgia" font-size="11" fill="rgba(255,255,255,.18)" letter-spacing="2">Y·I</text>
+            </svg>
+          </div>
+          <div class="portfolio-overlay"><h3>Pandurang Industrial Area</h3><p>Nanded, Pune · Luxury Residential</p></div>
+          <span class="portfolio-tag tag-residential">Residential</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="process-section">
+  <div class="section-header reveal">
+    <div class="section-eyebrow">How We Work</div>
+    <h2 class="section-title">Your Path to a <em>Beautiful</em> Home</h2>
+  </div>
+  <div class="process-layout">
+    <div class="process-timeline reveal-left">
+      <div class="process-line"></div>
+      <div class="process-step"><div class="process-dot"></div><div class="process-step-num">Step 01</div><h3>Design Discovery Call</h3><p>We begin with a deep-dive conversation — about your lifestyle, aesthetic preferences, budget, and timeline. This is where we align visions and build trust.</p></div>
+      <div class="process-step"><div class="process-dot"></div><div class="process-step-num">Step 02</div><h3>Concept &amp; 3D Design</h3><p>Our designers translate your brief into stunning 3D renders and mood boards. You'll see your transformed space before a single item is purchased.</p></div>
+      <div class="process-step"><div class="process-dot"></div><div class="process-step-num">Step 03</div><h3>Material Selection</h3><p>We curate materials, finishes, furniture, and accessories that meet your taste and budget — guiding you through every choice with expertise.</p></div>
+      <div class="process-step"><div class="process-dot"></div><div class="process-step-num">Step 04</div><h3>Flawless Execution</h3><p>Our trusted network of craftsmen brings the design to life with uncompromising quality control. We manage the site so you have zero stress.</p></div>
+      <div class="process-step"><div class="process-dot"></div><div class="process-step-num">Step 05</div><h3>Dream Home Handover</h3><p>Walk into a home that's immaculate, styled, and ready. We do a final walkthrough together to ensure every inch is exactly as envisioned.</p></div>
+    </div>
+    <div class="process-visual reveal-right">
+      <h3>Why Yash Interior?</h3>
+      <p>Clients love our honest approach and quality work. From the first consultation to handover, Yash Interiors brings personal attention to every project.</p>
+      <div class="pv-feature">Personal involvement of our designer in every project</div>
+      <div class="pv-feature">Transparent pricing with zero hidden costs</div>
+      <div class="pv-feature">On-time delivery, every time</div>
+      <div class="pv-feature">Post-handover support available</div>
+      <div class="pv-feature">Trusted local craftsmen, Sinhgad Road area</div>
+      <div style="margin-top:32px;padding-top:28px;border-top:1px solid rgba(255,255,255,0.1);position:relative;z-index:1;">
+        <a href="#contact" class="btn-gold">Start Your Journey →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS — ALL NAVY -->
+<section id="testimonials" class="testimonials-section">
+  <div class="section-header reveal">
+    <div class="section-eyebrow">Client Stories</div>
+    <h2 class="section-title">What Our <em>Clients</em> Say</h2>
+    <p class="section-subtitle">Real reviews from real clients — here's what our customers have to say about Yash Interior.</p>
+  </div>
+  <div class="testimonials-grid t-stagger">
+    <div class="testimonial-card"><span class="quote-mark">"</span><div class="stars">★★★★★</div><p class="testimonial-text">One of the best interior designers in Pune. Quality work with great service. The team was professional and delivered exactly what we wanted for our home. Very happy with the outcome!</p><div class="testimonial-author"><div class="author-avatar">P</div><div class="author-info"><strong>Piyush Jain</strong><span>Sinhgad Road, Pune</span></div></div></div>
+    <div class="testimonial-card"><span class="quote-mark">"</span><div class="stars">★★★★★</div><p class="testimonial-text">Very good work and excellent service. The team understood our requirements perfectly and the execution was flawless. Our office looks amazing — clients always compliment the interiors!</p><div class="testimonial-author"><div class="author-avatar">R</div><div class="author-info"><strong>Rahul Sharma</strong><span>Office Space · Nanded, Pune</span></div></div></div>
+    <div class="testimonial-card"><span class="quote-mark">"</span><div class="stars">★★★★★</div><p class="testimonial-text">We renovated our 2BHK on Sinhgad Road and Yash Interior did a wonderful job. They were prompt, worked within budget, and the final result was beautiful. Would definitely recommend to neighbours!</p><div class="testimonial-author"><div class="author-avatar">S</div><div class="author-info"><strong>Sunita Patil</strong><span>2BHK · Vadgaon Khurd, Pune</span></div></div></div>
+    <div class="testimonial-card"><span class="quote-mark">"</span><div class="stars">★★★★★</div><p class="testimonial-text">Highly recommend Yash Interior! They transformed our living room and bedroom beautifully. Great communication throughout and very easy to work with. The quality of material and finishing was top notch.</p><div class="testimonial-author"><div class="author-avatar">A</div><div class="author-info"><strong>Anil &amp; Meena Desai</strong><span>3BHK · Nanded Fata, Pune</span></div></div></div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner reveal">
+  <div>
+    <div class="cta-eyebrow">Your Dream Space Awaits</div>
+    <h2 class="cta-title">Ready to Transform Your Home or Office?</h2>
+    <p class="cta-subtitle">Call us today for a free consultation. We'll visit your space and share ideas — zero obligation, just honest advice from Yash Interior.</p>
+  </div>
+  <div class="cta-actions">
+    <a href="#contact" class="btn-gold">Get a Free Quote</a>
+    <span class="cta-note">📞 Free Consultation · No Obligation</span>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="contact-layout">
+    <div class="reveal-left">
+      <div class="section-eyebrow">Get in Touch</div>
+      <h2 style="font-family:var(--font-serif);font-size:clamp(28px,3vw,42px);color:var(--navy);line-height:1.2;margin-bottom:16px;">Let's Create <em style="font-style:italic">Your</em><br>Dream Space</h2>
+      <p style="color:#666;line-height:1.8;margin-bottom:36px;font-size:15px;">Whether you're planning a home renovation or a brand-new office fit-out, Yash Interior is here to help. Located on Sinhgad Road, Nanded Fata — come visit us!</p>
+      <div class="contact-detail"><div class="contact-icon">📍</div><div class="contact-detail-text"><strong>Studio Address</strong><span>Shop No.3, Laxmi Vinayak Complex, Sinhgad Rd, Nanded Fata, Pune — 411068</span></div></div>
+      <div class="contact-detail"><div class="contact-icon">📞</div><div class="contact-detail-text"><strong>Call / WhatsApp</strong><span>+91 94220 89424 / +91 93090 07323</span></div></div>
+      <div class="contact-detail"><div class="contact-icon">✉️</div><div class="contact-detail-text"><strong>Email Us</strong><span>yashinterior.pune@gmail.com</span></div></div>
+      <div class="contact-detail"><div class="contact-icon">🕐</div><div class="contact-detail-text"><strong>Studio Hours</strong><span>Mon–Sat: 10am – 7pm · Open Now</span></div></div>
+    </div>
+    <div class="reveal-right">
+      <div class="contact-form">
+        <div class="form-row">
+          <div class="form-group"><label>Your Name</label><input type="text" placeholder="Your Full Name"></div>
+          <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+91 94220 89424"></div>
+        </div>
+        <div class="form-group"><label>Email Address</label><input type="email" placeholder="hello@email.com"></div>
+        <div class="form-group"><label>Project Type</label><select><option value="">Select Project Type</option><option>New Flat (2BHK / 3BHK)</option><option>Villa / Bungalow</option><option>Office Space</option><option>Renovation / Redesign</option><option>Commercial / Retail</option></select></div>
+        <div class="form-group"><label>Your Location in Pune</label><input type="text" placeholder="e.g. Sinhgad Road, Ambegaon, Kothrud..."></div>
+        <div class="form-group"><label>Tell Us About Your Dream Space</label><textarea placeholder="Share your vision, style preferences, and any ideas you have..."></textarea></div>
+        <button class="submit-btn" onclick="handleSubmit(event)">Book My Discovery Call ✦</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo-mark"><div class="lm" style="background:#E8650A;color:#FFC107;">Y</div><span style="font-family:var(--font-serif);font-size:18px;font-weight:700;color:white;margin-left:4px;">Yash Interior</span></div>
+      <p>Transforming homes and commercial spaces across Pune with quality design, personal touch, and honest pricing. Located on Sinhgad Road, Nanded Fata.</p>
+      <div class="footer-social"><a href="#" class="social-link">IG</a><a href="#" class="social-link">FB</a><a href="#" class="social-link">YT</a><a href="#" class="social-link">WA</a></div>
+    </div>
+    <div class="footer-col"><h4>Services</h4><ul><li><a href="#">Residential Design</a></li><li><a href="#">Commercial Interiors</a></li><li><a href="#">3D Visualization</a></li><li><a href="#">Turnkey Projects</a></li><li><a href="#">Renovation &amp; Redesign</a></li></ul></div>
+    <div class="footer-col"><h4>Company</h4><ul><li><a href="#">About Us</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#process">Our Process</a></li><li><a href="#testimonials">Reviews</a></li><li><a href="#contact">Contact</a></li></ul></div>
+    <div class="footer-col"><h4>Areas We Serve</h4><ul><li><a href="#">Nanded Fata</a></li><li><a href="#">Sinhgad Road</a></li><li><a href="#">Vadgaon Khurd</a></li><li><a href="#">Dhayari</a></li><li><a href="#">Katraj, Pune</a></li></ul></div>
+  </div>
+  <div class="footer-seo"><h3>Quality Home Interiors in Pune</h3><p>Yash Interior is a trusted interior design firm on Sinhgad Road, Nanded Fata, Pune. Specializing in residential and commercial interior projects across Vadgaon Khurd, Nanded, Dhayari, and Katraj. Interior Designer Sinhgad Road Pune · Best Interior Designer Nanded Fata · Home Interior Design Pune · 2BHK 3BHK Interior Design Pune.</p></div>
+  <div class="footer-bottom"><span>© 2025 Yash Interior. All Rights Reserved. Sinhgad Road, Nanded Fata, Pune — 411068.</span><span>Made with ✦ in Pune</span></div>
+</footer>
+
+<!-- FAB -->
+<a href="https://wa.me/919422089424" class="fab-whatsapp" target="_blank" title="Chat on WhatsApp">
+  <div class="fab-pulse"></div>
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+/* ─── INTRO LOGIC ─── */
+(function(){
+  /* Spawn floating gold particles */
+  const overlay = document.getElementById('intro-overlay');
+  for(let i = 0; i < 18; i++){
+    const p = document.createElement('div');
+    p.className = 'intro-particle';
+    const size = Math.random() * 4 + 2;
+    p.style.cssText = `
+      width:${size}px;height:${size}px;
+      left:${Math.random()*100}%;
+      bottom:${Math.random()*30}%;
+      animation-duration:${4+Math.random()*6}s;
+      animation-delay:${Math.random()*4}s;
+      opacity:0;
+    `;
+    overlay.appendChild(p);
+  }
+
+  /* Auto-dismiss after 5.5s */
+  let dismissed = false;
+  const timer = setTimeout(()=>{ if(!dismissed) dismissIntro(); }, 5500);
+
+  window._introTimer = timer;
+  window._introDismissed = function(){ dismissed = true; };
+})();
+
+function dismissIntro(){
+  if(window._introTimer) clearTimeout(window._introTimer);
+  window._introDismissed && window._introDismissed();
+  const ov = document.getElementById('intro-overlay');
+  if(!ov || ov.classList.contains('exiting')) return;
+  ov.classList.add('exiting');
+  /* Unlock scroll & remove overlay after animation */
+  document.body.style.overflow = 'hidden';
+  setTimeout(()=>{
+    ov.style.display = 'none';
+    document.body.style.overflow = '';
+  }, 1000);
+}
+
+/* ─── MAIN PAGE INIT ─── */
+/* PROGRESS + NAV */
+window.addEventListener('scroll',()=>{
+  const p=(window.scrollY/(document.documentElement.scrollHeight-window.innerHeight))*100;
+  document.getElementById('progress-bar').style.width=p+'%';
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>60);
+});
+
+/* CUSTOM CURSOR */
+const dot=document.getElementById('cursor-dot'),ring=document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+(function animCursor(){
+  rx+=(mx-rx)*.18;ry+=(my-ry)*.18;
+  if(dot){dot.style.left=mx+'px';dot.style.top=my+'px';}
+  if(ring){ring.style.left=rx+'px';ring.style.top=ry+'px';}
+  requestAnimationFrame(animCursor);
+})();
+document.querySelectorAll('a,button,.bento-card,.portfolio-card,.testimonial-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{if(ring){ring.style.width='58px';ring.style.height='58px';ring.style.borderColor='rgba(255,193,7,.55)';}if(dot)dot.style.background='var(--navy)';});
+  el.addEventListener('mouseleave',()=>{if(ring){ring.style.width='36px';ring.style.height='36px';ring.style.borderColor='rgba(232,101,10,.3)';}if(dot)dot.style.background='var(--gold)';});
+});
+
+/* MOBILE MENU */
+function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open');document.getElementById('hamburger').classList.toggle('active');document.body.style.overflow=document.getElementById('mobileMenu').classList.contains('open')?'hidden':'';}
+function closeMenu(){document.getElementById('mobileMenu').classList.remove('open');document.getElementById('hamburger').classList.remove('active');document.body.style.overflow='';}
+
+/* INTERSECTION OBSERVER */
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      if(e.target.classList.contains('stats-section'))animateCounters();
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:.1,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.stagger,.t-stagger,.stats-section').forEach(el=>io.observe(el));
+
+/* COUNTER */
+function animateCounters(){
+  document.querySelectorAll('[data-target]').forEach(el=>{
+    const target=+el.dataset.target;
+    const suffix=target===5?'.0 ★':'+';
+    const dur=1800,start=performance.now();
+    function update(now){
+      const p=Math.min((now-start)/dur,1);
+      const ease=1-Math.pow(1-p,4);
+      el.textContent=Math.floor(ease*target)+suffix;
+      if(p<1)requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+  });
+}
+
+/* PORTFOLIO DRAG */
+const scr=document.getElementById('portfolioScroll');
+let isDown=false,startX,scrollLeft;
+scr.addEventListener('mousedown',e=>{isDown=true;scr.style.cursor='grabbing';startX=e.pageX-scr.offsetLeft;scrollLeft=scr.scrollLeft;});
+scr.addEventListener('mouseleave',()=>{isDown=false;scr.style.cursor='grab';});
+scr.addEventListener('mouseup',()=>{isDown=false;scr.style.cursor='grab';});
+scr.addEventListener('mousemove',e=>{if(!isDown)return;e.preventDefault();scr.scrollLeft=scrollLeft-(e.pageX-scr.offsetLeft-startX)*1.2;});
+
+/* FORM */
+function handleSubmit(e){
+  e.preventDefault();const btn=e.target,orig=btn.textContent;
+  btn.textContent='✓ Request Received!';btn.style.background='#1a7a3a';btn.disabled=true;
+  setTimeout(()=>{btn.textContent=orig;btn.style.background='';btn.disabled=false;},4000);
+}
+
+/* SMOOTH ANCHORS */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+});
+
+/* PARALLAX */
+window.addEventListener('scroll',()=>{
+  const ill=document.querySelector('.room-illustration');
+  if(ill)ill.style.transform=`translateY(${window.scrollY*.08}px)`;
+});
+</script>
+</body>
+</html>
